@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-heading compact-heading">
+  <div><div class="eyebrow">YOUR MATERIAL, MADE CLEARER</div><h1>Notes summary</h1><p class="page-lede">Choose a PDF or detected chapter to create a student-friendly study guide from your notes.</p></div>
+  <a class="button button-secondary" href="{{ url_for('upload') }}"><span aria-hidden="true">＋</span> Add notes</a>
+</div>
+<section class="panel summary-panel" aria-labelledby="summary-builder-title">
+  <div class="summary-builder-heading">
+    <span class="upload-big-icon" aria-hidden="true">✦</span>
+    <div><h2 id="summary-builder-title">Create a study guide</h2><p>Select what you want to review, then build a guide from your notes.</p></div>
+  </div>
+  <form class="summary-form" data-summary-form>
+    <div class="summary-field">
+      <label for="summary-document">Uploaded PDF</label>
+      <select id="summary-document" data-summary-document disabled>
+        <option value="">Loading your PDFs...</option>
+      </select>
+    </div>
+    <div class="summary-field">
+      <label for="summary-chapter">Chapter or selection</label>
+      <select id="summary-chapter" data-summary-chapter disabled>
+        <option value="">Select a PDF first</option>
+      </select>
+    </div>
+    <button class="button button-primary summary-submit" type="submit" data-summary-submit disabled>
+      Generate summary <span aria-hidden="true">→</span>
+    </button>
+  </form>
+  <p class="summary-status" data-summary-status role="status" aria-live="polite">Loading your uploaded PDFs...</p>
+  <a class="button button-secondary summary-upload-link" data-summary-upload href="{{ url_for('upload') }}" hidden>Upload a PDF</a>
+  <p class="privacy-note summary-privacy"><span aria-hidden="true">◎</span> Your selected PDF text is processed locally and is not sent to an external AI service. Scanned pages need OCR first.</p>
+
+  <section class="summary-result" data-summary-result aria-live="polite" hidden>
+    <div class="summary-result-heading">
+      <div>
+        <span class="eyebrow">GENERATED FROM YOUR NOTES</span>
+        <h2 data-summary-title></h2>
+        <p class="document-meta" data-summary-meta></p>
+      </div>
+      <span class="summary-result-icon" aria-hidden="true">✦</span>
+    </div>
+    <div class="summary-section summary-short">
+      <span class="eyebrow">QUICK REVIEW</span>
+      <p data-summary-short></p>
+    </div>
+    <div class="summary-section">
+      <span class="eyebrow">DETAILED NOTES</span>
+      <p class="summary-detailed-text" data-summary-detailed></p>
+    </div>
+    <div class="summary-section">
+      <span class="eyebrow">IMPORTANT POINTS</span>
+      <ul class="summary-points" data-summary-points></ul>
+    </div>
+    <div class="summary-section">
+      <span class="eyebrow">KEY DEFINITIONS</span>
+      <div class="summary-definitions" data-summary-definitions></div>
+    </div>
+    <p class="summary-warning" data-summary-warning hidden></p>
+  </section>
+</section>
+{% endblock %}

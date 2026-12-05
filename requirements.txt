@@ -1,0 +1,9 @@
+Flask
+python-dotenv
+supabase
+google-genai
+httpx
+PyMuPDF
+sentence-transformers
+faiss-cpu
+numpy

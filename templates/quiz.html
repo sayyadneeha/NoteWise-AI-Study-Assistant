@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-heading compact-heading">
+  <div><div class="eyebrow">PRACTICE AT YOUR PACE</div><h1>MCQ quiz</h1><p class="page-lede">Test what you know with questions generated from your own notes.</p></div>
+  <a class="button button-secondary" href="{{ url_for('upload') }}"><span aria-hidden="true">＋</span> Add notes</a>
+</div>
+<section class="panel quiz-panel" aria-labelledby="quiz-builder-title">
+  <div class="quiz-builder-heading">
+    <span class="upload-big-icon" aria-hidden="true">☷</span>
+    <div><h2 id="quiz-builder-title">Build a practice quiz</h2><p>Choose an uploaded PDF and chapter. Up to five questions will be made from that text.</p></div>
+  </div>
+  <form class="quiz-config-form" data-quiz-config>
+    <div class="summary-field">
+      <label for="quiz-document">Uploaded PDF</label>
+      <select id="quiz-document" data-quiz-document disabled>
+        <option value="">Loading your PDFs...</option>
+      </select>
+    </div>
+    <div class="summary-field">
+      <label for="quiz-chapter">Chapter or selection</label>
+      <select id="quiz-chapter" data-quiz-chapter disabled>
+        <option value="">Select a PDF first</option>
+      </select>
+    </div>
+    <button class="button button-primary quiz-generate-button" type="submit" data-quiz-generate disabled>
+      Generate quiz <span aria-hidden="true">→</span>
+    </button>
+  </form>
+  <p class="quiz-status" data-quiz-status role="status" aria-live="polite">Loading your uploaded PDFs...</p>
+  <a class="button button-secondary quiz-upload-link" data-quiz-upload href="{{ url_for('upload') }}" hidden>Upload a PDF</a>
+  <p class="privacy-note quiz-privacy"><span aria-hidden="true">◎</span> Questions use only the selected notes. Scanned pages need OCR first.</p>
+
+  <section class="quiz-run" data-quiz-run hidden>
+    <div class="quiz-run-heading">
+      <div>
+        <span class="eyebrow">YOUR PRACTICE SET</span>
+        <h2 data-quiz-title></h2>
+        <p class="document-meta" data-quiz-meta></p>
+      </div>
+      <span class="quiz-count-badge" data-quiz-count>5 questions</span>
+    </div>
+    <p class="generation-note" data-quiz-generation-note hidden></p>
+    <form data-quiz-answer-form>
+      <div class="quiz-question-list" data-quiz-questions></div>
+      <button class="button button-primary quiz-check-button" type="submit" data-quiz-check>Check my answers</button>
+    </form>
+    <section class="quiz-results" data-quiz-results aria-live="polite" hidden>
+      <div class="quiz-score-card">
+        <span class="eyebrow">YOUR RESULT</span>
+        <strong data-quiz-score></strong>
+        <p data-quiz-feedback></p>
+      </div>
+      <h3>Answer review</h3>
+      <div class="quiz-review-list" data-quiz-review></div>
+      <button class="button button-secondary" type="button" data-quiz-again>Generate another quiz</button>
+    </section>
+  </section>
+</section>
+{% endblock %}

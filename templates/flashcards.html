@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-heading compact-heading">
+  <div><div class="eyebrow">SMALL MOMENTS, STEADY PROGRESS</div><h1>Flashcards</h1><p class="page-lede">Review important ideas from your notes, one card at a time.</p></div>
+  <a class="button button-secondary" href="{{ url_for('upload') }}"><span aria-hidden="true">＋</span> Add notes</a>
+</div>
+<section class="panel flashcards-panel" aria-labelledby="flashcards-builder-title">
+  <div class="flashcards-builder-heading">
+    <span class="upload-big-icon" aria-hidden="true">▱</span>
+    <div><h2 id="flashcards-builder-title">Create a flashcard set</h2><p>Choose an uploaded PDF and chapter. Up to ten cards will be made from that text.</p></div>
+  </div>
+  <form class="flashcards-config-form" data-flashcard-config>
+    <div class="summary-field">
+      <label for="flashcard-document">Uploaded PDF</label>
+      <select id="flashcard-document" data-flashcard-document disabled>
+        <option value="">Loading your PDFs...</option>
+      </select>
+    </div>
+    <div class="summary-field">
+      <label for="flashcard-chapter">Chapter or selection</label>
+      <select id="flashcard-chapter" data-flashcard-chapter disabled>
+        <option value="">Select a PDF first</option>
+      </select>
+    </div>
+    <button class="button button-primary flashcard-generate-button" type="submit" data-flashcard-generate disabled>
+      Create flashcards <span aria-hidden="true">→</span>
+    </button>
+  </form>
+  <p class="flashcard-status" data-flashcard-status role="status" aria-live="polite">Loading your uploaded PDFs...</p>
+  <a class="button button-secondary flashcard-upload-link" data-flashcard-upload href="{{ url_for('upload') }}" hidden>Upload a PDF</a>
+  <p class="privacy-note flashcard-privacy"><span aria-hidden="true">◎</span> Cards use only the selected notes. Scanned pages need OCR first.</p>
+
+  <section class="flashcard-session" data-flashcard-session hidden>
+    <div class="flashcard-session-heading">
+      <div>
+        <span class="eyebrow">YOUR STUDY SET</span>
+        <h2 data-flashcard-title></h2>
+        <p class="document-meta" data-flashcard-meta></p>
+      </div>
+      <button class="button button-secondary button-small" type="button" data-flashcard-restart>New set</button>
+    </div>
+    <p class="generation-note" data-flashcard-generation-note hidden></p>
+    <div class="flashcard-stage">
+      <button class="flashcard-card" type="button" data-flashcard-toggle aria-pressed="false" aria-label="Show answer">
+        <span class="flashcard-inner" data-flashcard-inner>
+          <span class="flashcard-face flashcard-front" data-flashcard-front aria-hidden="false">
+            <span class="eyebrow">QUESTION OR TERM</span>
+            <strong data-flashcard-front-text></strong>
+            <span class="flashcard-hint">Select the card to reveal the answer</span>
+          </span>
+          <span class="flashcard-face flashcard-back" data-flashcard-back aria-hidden="true">
+            <span class="eyebrow">ANSWER</span>
+            <span class="flashcard-back-text" data-flashcard-back-text></span>
+            <span class="flashcard-hint">Select the card to see the question</span>
+          </span>
+        </span>
+      </button>
+    </div>
+    <div class="flashcard-controls">
+      <button class="button button-secondary" type="button" data-flashcard-previous disabled>← Previous</button>
+      <span class="flashcard-position" data-flashcard-position>Card 1 of 1</span>
+      <button class="button button-secondary" type="button" data-flashcard-next>Next →</button>
+    </div>
+    <div class="flashcard-progress" data-flashcard-progress role="progressbar" aria-label="Flashcard progress" aria-valuemin="1" aria-valuemax="1" aria-valuenow="1">
+      <span data-flashcard-progress-fill></span>
+    </div>
+    <nav class="flashcard-navigation" data-flashcard-navigation aria-label="Choose a flashcard"></nav>
+  </section>
+</section>
+{% endblock %}

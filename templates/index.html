@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-heading home-heading">
+  <div>
+    <div class="eyebrow"><span class="eyebrow-spark">✦</span> YOUR PERSONAL STUDY SPACE</div>
+    <h1>Make your notes<br><span class="gradient-text">work smarter.</span></h1>
+    <p class="page-lede">Turn the material you already have into a more focused, more confident way to learn.</p>
+    <div class="hero-actions">
+      <a class="button button-primary" href="{{ url_for('dashboard') }}">Go to your workspace <span aria-hidden="true">→</span></a>
+      <a class="button button-secondary" href="{{ url_for('upload') }}">Upload your notes</a>
+    </div>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+    <div class="art-glow"></div>
+    <div class="art-note"><span class="note-icon">✳</span><span class="note-line line-long"></span><span class="note-line"></span><span class="note-line line-short"></span><span class="note-tag">YOUR NOTES</span></div>
+    <div class="art-card art-card-blue"><span>✦</span><strong>Understand</strong><small>at your own pace</small></div>
+    <div class="art-card art-card-purple"><span>↗</span><strong>Keep growing</strong><small>one session at a time</small></div>
+  </div>
+</div>
+
+<div class="section-heading">
+  <div><div class="eyebrow">A LITTLE MORE CLARITY</div><h2>Everything starts with your notes</h2></div>
+  <p>One calm place to organize your material and shape your next study session.</p>
+</div>
+<div class="feature-grid">
+  <a class="feature-card" href="{{ url_for('summary') }}"><span class="feature-icon icon-lilac">▤</span><span class="feature-arrow">↗</span><h3>Clear summaries</h3><p>Bring long documents into a format that's easier to review.</p><span class="card-foot">Explore summaries <span>→</span></span></a>
+  <a class="feature-card" href="{{ url_for('quiz') }}"><span class="feature-icon icon-blue">☷</span><span class="feature-arrow">↗</span><h3>Active recall</h3><p>Use practice questions to check what you understand.</p><span class="card-foot">Practice a quiz <span>→</span></span></a>
+  <a class="feature-card" href="{{ url_for('flashcards') }}"><span class="feature-icon icon-peach">▱</span><span class="feature-arrow">↗</span><h3>Quick reviews</h3><p>Revisit key ideas in short, focused study moments.</p><span class="card-foot">View flashcards <span>→</span></span></a>
+  <a class="feature-card" href="{{ url_for('chat') }}"><span class="feature-icon icon-mint">◌</span><span class="feature-arrow">↗</span><h3>Study with context</h3><p>Get help working through material from your own notes.</p><span class="card-foot">Open study chat <span>→</span></span></a>
+</div>
+<div class="home-bottom">
+  <div><span class="bottom-spark">✦</span><div><h3>A good place to begin</h3><p>Add a PDF and your workspace will be ready to grow with you.</p></div></div>
+  <a href="{{ url_for('upload') }}" class="button button-dark">Add your first PDF <span aria-hidden="true">→</span></a>
+</div>
+{% endblock %}

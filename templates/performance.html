@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-heading compact-heading">
+  <div>
+    <div class="eyebrow">NOTICE YOUR PROGRESS</div>
+    <h1>Quiz performance</h1>
+    <p class="page-lede">See how your understanding develops across your practice sessions.</p>
+  </div>
+  <a class="button button-secondary" href="{{ url_for('quiz') }}">Go to quizzes <span>→</span></a>
+</div>
+
+<p class="performance-status" data-performance-status role="status" aria-live="polite">
+  Loading your saved quiz results...
+</p>
+<div class="performance-stats">
+  <article class="stat-card">
+    <span class="stat-kicker">QUIZZES ATTEMPTED</span>
+    <strong data-performance-total>—</strong>
+    <p>Your completed practice sessions.</p>
+  </article>
+  <article class="stat-card">
+    <span class="stat-kicker">AVERAGE SCORE</span>
+    <strong data-performance-average>—</strong>
+    <p>Average across your saved quiz attempts.</p>
+  </article>
+  <article class="stat-card">
+    <span class="stat-kicker">QUESTIONS ANSWERED</span>
+    <strong data-performance-questions>—</strong>
+    <p>Total questions across completed quizzes.</p>
+  </article>
+</div>
+
+<section class="panel performance-empty" data-performance-empty hidden>
+  <div class="empty-chart-icon" aria-hidden="true">↗</div>
+  <h2>Your results will take shape here.</h2>
+  <p>There’s no quiz history yet. Complete a practice quiz to start tracking your progress.</p>
+  <a class="button button-primary button-small" href="{{ url_for('quiz') }}">
+    Explore practice quizzes <span aria-hidden="true">→</span>
+  </a>
+</section>
+
+<div class="performance-content" data-performance-content hidden>
+  <section class="panel performance-panel performance-chart-panel">
+    <div class="panel-heading">
+      <div>
+        <span class="eyebrow">YOUR RECENT SCORES</span>
+        <h2>Performance over time</h2>
+      </div>
+      <span class="quiet-badge">Latest 12 quizzes</span>
+    </div>
+    <div class="performance-chart-shell">
+      <div class="performance-chart-axis" aria-hidden="true">
+        <span>100%</span><span>50%</span><span>0%</span>
+      </div>
+      <div class="performance-chart-scroll">
+        <div class="performance-chart" data-performance-chart aria-label="Quiz scores over time"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="performance-detail-grid">
+    <section class="panel performance-panel">
+      <div class="panel-heading">
+        <div>
+          <span class="eyebrow">TOPIC BY TOPIC</span>
+          <h2>Chapter performance</h2>
+        </div>
+      </div>
+      <div class="performance-chapters" data-performance-chapters></div>
+    </section>
+    <section class="panel performance-panel">
+      <div class="panel-heading">
+        <div>
+          <span class="eyebrow">KEEP YOUR MOMENTUM</span>
+          <h2>Previous quiz results</h2>
+        </div>
+        <span class="quiet-badge">Latest 20</span>
+      </div>
+      <div class="performance-history" data-performance-history></div>
+    </section>
+  </div>
+</div>
+{% endblock %}

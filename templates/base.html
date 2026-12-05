@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fb">
+  <title>{{ page_title }} · NoteWise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="{{ url_for('home') }}" aria-label="NoteWise home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M7 3.75h7l4 4v12.5H7a2 2 0 0 1-2-2v-12.5a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 4v4h4M8.5 12h6.5M8.5 15.5h6.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        </span>
+        <span>NoteWise<span class="brand-period">.</span></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <a class="nav-link {% if active_page == 'home' %}active{% endif %}" href="{{ url_for('home') }}" {% if active_page == 'home' %}aria-current="page"{% endif %}><span class="nav-icon">⌂</span><span>Home</span></a>
+        <a class="nav-link {% if active_page == 'dashboard' %}active{% endif %}" href="{{ url_for('dashboard') }}" {% if active_page == 'dashboard' %}aria-current="page"{% endif %}><span class="nav-icon">▦</span><span>Dashboard</span></a>
+        <a class="nav-link {% if active_page == 'upload' %}active{% endif %}" href="{{ url_for('upload') }}" {% if active_page == 'upload' %}aria-current="page"{% endif %}><span class="nav-icon">↥</span><span>Upload notes</span></a>
+        <a class="nav-link {% if active_page == 'summary' %}active{% endif %}" href="{{ url_for('summary') }}" {% if active_page == 'summary' %}aria-current="page"{% endif %}><span class="nav-icon">▤</span><span>Summaries</span></a>
+        <a class="nav-link {% if active_page == 'quiz' %}active{% endif %}" href="{{ url_for('quiz') }}" {% if active_page == 'quiz' %}aria-current="page"{% endif %}><span class="nav-icon">☷</span><span>Practice quiz</span></a>
+        <a class="nav-link {% if active_page == 'flashcards' %}active{% endif %}" href="{{ url_for('flashcards') }}" {% if active_page == 'flashcards' %}aria-current="page"{% endif %}><span class="nav-icon">▱</span><span>Flashcards</span></a>
+        <a class="nav-link {% if active_page == 'chat' %}active{% endif %}" href="{{ url_for('chat') }}" {% if active_page == 'chat' %}aria-current="page"{% endif %}><span class="nav-icon">◌</span><span>AI study chat</span></a>
+        <a class="nav-link {% if active_page == 'performance' %}active{% endif %}" href="{{ url_for('performance') }}" {% if active_page == 'performance' %}aria-current="page"{% endif %}><span class="nav-icon">↗</span><span>Performance</span></a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-tip">
+          <span class="tip-spark">✦</span>
+          <p class="tip-title">Your notes, made useful.</p>
+          <p class="tip-copy">Upload a PDF to start building your personal study space.</p>
+          <a href="{{ url_for('upload') }}" class="tip-link">Add your first note <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="profile-row">
+          <div class="avatar">S</div>
+          <div class="profile-copy"><strong>Student</strong><span>Study workspace</span></div>
+          <span class="profile-menu" aria-hidden="true">···</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="sidebar-scrim" data-close-menu></div>
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar" data-menu-toggle><span></span><span></span><span></span></button>
+        <div class="breadcrumbs"><span>Workspace</span><span class="crumb-divider">/</span><strong>{{ page_title }}</strong></div>
+        <div class="topbar-actions"><span class="status-pill"><span class="status-dot preview-dot"></span> Workspace preview</span><div class="top-avatar" aria-label="Student profile">S</div></div>
+      </header>
+      <section class="page-content">
+        {% block content %}{% endblock %}
+      </section>
+      <footer class="footer"><span>NoteWise</span><span>Built for better study sessions.</span></footer>
+    </main>
+  </div>
+  <div class="toast" role="status" aria-live="polite" data-toast></div>
+  <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+</body>
+</html>

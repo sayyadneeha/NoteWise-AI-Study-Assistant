@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-heading compact-heading">
+  <div><div class="eyebrow">THINK IT THROUGH</div><h1>AI study chat</h1><p class="page-lede">A space for questions about the material you are learning.</p></div>
+</div>
+<section class="panel chat-panel">
+  <div class="chat-top"><div class="chat-assistant-icon">✦</div><div><h2>Study companion</h2><p><span class="status-dot muted-dot"></span> Local text search · answers quote your notes</p></div><button class="chat-clear" type="button" data-chat-clear disabled>Clear chat</button><span class="context-chip">Local notes</span></div>
+  <div class="chat-empty" data-chat-welcome>
+    <div class="chat-welcome-icon">✳</div><span class="eyebrow">YOUR NOTES, YOUR CONTEXT</span><h2>Make room for the questions.</h2>
+    <p>Ask a question about a PDF you uploaded. NoteWise searches its text locally and shows matching passages with page references. It does not generate facts or pretend an external AI model is running.</p>
+    <div class="suggestion-row">
+      <button type="button" data-suggestion="Summarize the main idea in my notes.">Summarize a main idea</button>
+      <button type="button" data-suggestion="Explain a difficult concept from my notes.">Explain a concept</button>
+      <button type="button" data-suggestion="What should I remember from my notes?">Help me review</button>
+    </div>
+  </div>
+  <div class="chat-messages" data-chat-messages aria-live="polite" aria-relevant="additions text"></div>
+  <form class="chat-composer" data-chat-form>
+    <label class="visually-hidden" for="chat-question">Your study question</label>
+    <textarea id="chat-question" name="question" rows="2" placeholder="Ask a question about your notes..." data-chat-input></textarea>
+    <div class="composer-bottom"><span>Questions are matched against your uploaded PDF text locally. Responses quote matching notes and include page references.</span><button class="send-button" type="submit" aria-label="Send question">↑</button></div>
+  </form>
+  <p class="chat-notice" data-chat-notice role="status" aria-live="polite" hidden></p>
+</section>
+{% endblock %}

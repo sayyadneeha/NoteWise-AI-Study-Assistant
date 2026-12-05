@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-heading compact-heading">
+  <div><div class="eyebrow">YOUR OVERVIEW</div><h1>Your study space</h1><p class="page-lede">A fresh start is a good place to begin. Add some notes and make it yours.</p></div>
+  <a class="button button-primary" href="{{ url_for('upload') }}"><span aria-hidden="true">＋</span> Upload notes</a>
+</div>
+<div class="stats-grid">
+  <article class="stat-card"><div class="stat-top"><span class="stat-icon icon-blue">▤</span><span class="stat-kicker">LIBRARY</span></div><strong>Ready for your first note</strong><p>Your study library will appear here.</p><a href="{{ url_for('upload') }}">Add a PDF <span>→</span></a></article>
+  <article class="stat-card"><div class="stat-top"><span class="stat-icon icon-lilac">◷</span><span class="stat-kicker">STUDY TIME</span></div><strong>Start whenever you’re ready</strong><p>Your sessions will be collected here.</p><a href="{{ url_for('quiz') }}">Explore practice <span>→</span></a></article>
+  <article class="stat-card"><div class="stat-top"><span class="stat-icon icon-peach">✳</span><span class="stat-kicker">MATERIALS</span></div><strong>Make your first study set</strong><p>Summaries and cards live in one place.</p><a href="{{ url_for('summary') }}">See your materials <span>→</span></a></article>
+</div>
+<div class="dashboard-grid">
+  <section class="panel progress-panel">
+    <div class="panel-heading"><div><span class="eyebrow">YOUR MOMENTUM</span><h2>Learning progress</h2></div><span class="quiet-badge">Updates as you study</span></div>
+    <div class="empty-chart"><div class="chart-lines"><span></span><span></span><span></span><span></span></div><div class="chart-empty-content"><div class="empty-orb">↗</div><h3>Your progress starts here</h3><p>Complete a practice session to see your learning activity.</p><a href="{{ url_for('quiz') }}" class="text-link">Explore practice quizzes <span>→</span></a></div></div>
+  </section>
+  <section class="panel recent-panel">
+    <div class="panel-heading"><div><span class="eyebrow">YOUR LIBRARY</span><h2>Recent notes</h2></div><a href="{{ url_for('upload') }}" class="small-link">Add new <span>＋</span></a></div>
+    <div class="mini-empty"><div class="empty-file">▤</div><h3>No notes yet</h3><p>Upload a PDF to start building your library.</p><a href="{{ url_for('upload') }}" class="button button-secondary button-small">Choose a PDF</a></div>
+  </section>
+</div>
+<section class="next-step-banner"><div class="next-step-icon">✦</div><div><span class="eyebrow">A SIMPLE FIRST STEP</span><h2>Bring your notes into focus.</h2><p>Upload a course PDF and start shaping your personal study space.</p></div><a href="{{ url_for('upload') }}" class="button button-white">Upload a document <span>→</span></a></section>
+{% endblock %}
